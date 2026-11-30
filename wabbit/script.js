@@ -8,7 +8,6 @@ const lang = get_lang()
 if (lang)
     [reverse_button.innerHTML, reverse_button.title] = [reverse_button.title, reverse_button.innerHTML]
 
-const anim_dur_ms = 500
 const part_times_ms = [[27500, 187.5], [54000, 190], [78000, 183.5], [102000, 280]]
 let start_time
 
@@ -18,23 +17,23 @@ function scroll_into_view(event_or_elem) {
 
 reverse_button.onclick = () => {
     reverse_button.style.visibility = 'hidden'
-    backward.style.setProperty('--anim_dur', anim_dur_ms + 'ms')
     document.body.classList.add('hide_cursor')
     addEventListener('mousemove', show_hide_cursor)
     setTimeout(() => blobs.style.visibility = 'visible', 15000)
     setTimeout(scroll_into_view, 21000, h1)
     setTimeout(() => h1.textContent = lang ? 'White rabbit' : 'הארנב הלבן', 24000)
     start_time = performance.now()
-    setTimeout(reverse, part_times_ms[0][0], 0)
+    setTimeout(reverse, part_times_ms[0][0])
     audio.play()
 }
 
 let index = 0, reverse_index = 0
 
-function reverse(part) {
+function reverse(part=0) {
     if (!index)
         backward.classList.remove('hide')
     const span = spans[index]
+    span.addEventListener('animationend', scroll_into_view)
     if (span.textContent.match(/\p{L}/u)) {
         if (!reverse_index && span.textContent != reverse_spans[reverse_index].textContent)
             reverse_index++
@@ -49,7 +48,6 @@ function reverse(part) {
         if (span.textContent.match(/\p{M}/u))
             span.classList.add('nikud')
     }
-    span.addEventListener('animationend', scroll_into_view)
     index++
     let t = 0
     if (index < spans.length) {

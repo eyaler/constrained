@@ -1,0 +1,152 @@
+body > p {
+    margin-block: 7em;
+    margin-inline: auto;
+    max-width: 60ch;
+}
+
+#main > div {
+    margin-block: 7em;
+}
+
+#main p {
+    margin-block: .5em;
+    text-align: center;
+}
+
+#main span {
+    display: inline-block;
+}
+
+[data-group] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' font-size='1.6em' width='.6em' height='1.2em'%3E%3Crect width='100%25' height='100%25' fill='transparent' stroke='white' stroke-width='4'/%3E%3C/svg%3E") 8 15, text;
+}
+
+.grams {
+    font-family: var(--mono_font);
+    letter-spacing: initial;
+}
+
+.grams > p {
+    text-wrap: balance;
+}
+
+.container {
+    --anim_dur: .5s;
+    display: flow-root;
+    margin-block: 3em;
+    position: relative;
+}
+
+.verses {
+    overflow-anchor: none;
+    visibility: hidden;
+}
+
+.verses:last-child {
+    inset: 0;
+    position: absolute;
+}
+
+:where(.verses span > span) {
+    visibility: hidden;
+}
+
+.verses:first-child > p:nth-last-child(n + 4) > span:last-child::after,
+.verses:last-child > p:nth-last-child(n + 4) > span:last-child > span:last-child::after {
+    content: '\05be';
+}
+
+@keyframes highlight {
+    0%, 100% {color: var(--fg_highlight); --hover_fg: var(--fg_highlight)}
+}
+
+.highlight {
+    animation: max(var(--delay_ms), 200ms) var(--anim_delay, 0s) highlight;
+}
+
+@keyframes move {
+    0% {translate: var(--x) var(--y)}
+}
+
+.move {
+    animation: var(--anim_dur) var(--anim_delay, 0s) move;
+    visibility: visible;
+}
+
+@keyframes reveal {
+    100% {visibility: visible}
+}
+
+.reveal {
+    animation: var(--anim_dur) step-end forwards reveal;
+}
+
+.sustain {
+    --anim_delay: var(--anim_dur);
+}
+
+.hover::first-letter {
+    background: var(--fg);
+    color: var(--hover_fg, var(--bg));
+}
+
+.grams:first-child .hover {
+    anchor-name: --a;
+}
+
+.verses:first-child .hover {
+    anchor-name: --b;
+}
+
+.container + .grams .hover {
+    anchor-name: --c;
+}
+
+#seg1 {
+    --from: --a;
+}
+
+#seg2 {
+    --from: --c;
+}
+
+body:not(:has(.grams:first-child .hover)) #seg1, body:not(:has(.container + .grams .hover)) #seg2 {
+    display: none;
+}
+
+.seg {
+    --big: 100000px;
+    bottom: anchor(--b center);
+    container-type: size;
+    left: anchor(--b center);
+    pointer-events: none;
+    position: absolute;
+    right: calc(anchor(var(--from) center) - var(--big));
+    top: calc(anchor(var(--from) center) - var(--big));
+    z-index: -1;
+}
+
+.seg::before {
+    --t: 1ch;
+    background: var(--fg_verydim);
+    border-radius: var(--t);
+    content: '';
+    --dx: calc(var(--big) - 100cqw);
+    --dy: calc(100cqh - var(--big));
+    filter: drop-shadow(0 0 .5ch var(--fg));
+    height: var(--t);
+    left: 0;
+    position: absolute;
+    rotate: atan2(calc(-1 * var(--dy)), calc(-1 * var(--dx)));
+    top: 100%;
+    transform-origin: calc(var(--t) / 2) 50%;
+    translate: calc(var(--t) / -2) calc(var(--t) / -2);
+    width: calc(hypot(var(--dx), var(--dy)) + var(--t));
+}
+
+@media (hover: none) {
+    #main span {
+        -webkit-user-select: none;
+        user-select: none;
+    }
+}

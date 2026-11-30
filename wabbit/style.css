@@ -16,10 +16,11 @@ article {
 }
 
 #backward > span {
+	--anim_dur: .5s;
     display: inline-block;
 }
 
-#backward > span > span {
+:where(#backward) > span > span {
     display: inline-block;
     visibility: hidden;
 }
@@ -147,7 +148,7 @@ article {
 
 .move {
     animation: var(--anim_dur) move;
-    visibility: visible !important;
+    visibility: visible;
 }
 
 .nikud {

@@ -321,7 +321,7 @@ function join_end(event) {
   change_word()
 }
 
-function talk(elem, subject = 'encounter', subject_index, turn = 0) {
+function talk(elem, subject='encounter', subject_index, turn=0) {
   if (!elem && timeout_with)
     return
   if (elem && !turn)

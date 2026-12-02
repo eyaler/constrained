@@ -79,6 +79,7 @@ function toggle_group(event) {
         main.querySelectorAll(`[data-group="${elem.dataset.group}"]`).forEach(e => e.classList.add('hover'))
 }
 
+main.addEventListener('pointerdown', e => e.target.releasePointerCapture(e.pointerId))
 main.addEventListener('pointerover', toggle_group)
 main.addEventListener('pointerleave', clear_hover)
 addEventListener('blur', clear_hover)

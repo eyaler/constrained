@@ -8,9 +8,7 @@ svg {
     fill: #ff6464;
     float: left;
     shape-outside: circle();
-    -webkit-tap-highlight-color: transparent;
     text-rendering: geometricPrecision;  /* Needed to not break Safari zoom */
-    -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
     width: min(700px, 85vmin);

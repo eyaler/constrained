@@ -24,9 +24,14 @@ main {
     display: flex;
     --margin: 10px;
     gap: var(--margin);
-    margin: var(--margin);
+    margin-bottom: var(--margin);
     position: fixed;
     z-index: 99;
+
+    /* Safari ignores grid justify-items for fixed children. See: https://bugs.webkit.org/show_bug.cgi?id=233812 */
+    inset-inline: 0;
+    margin-inline: auto;
+    width: fit-content;
 }
 
 #controls > button {

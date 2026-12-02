@@ -27,7 +27,7 @@ body > p {
 }
 
 .grams > p {
-    text-wrap: balance;
+    text-wrap: balance;  /* Override pretty */
 }
 
 .container {
@@ -146,6 +146,7 @@ body:not(:has(.grams:first-child .hover)) #seg1, body:not(:has(.container + .gra
 
 @media (hover: none) {
     #main span {
+        touch-action: none;
         -webkit-user-select: none;
         user-select: none;
     }

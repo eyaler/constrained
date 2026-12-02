@@ -263,6 +263,10 @@ a {
     text-underline-position: under;
 }
 
+a[href="#"] {
+    -webkit-tap-highlight-color: transparent;
+}
+
 :host(nav-wrapper) {
     display: block;
 }
@@ -405,6 +409,7 @@ button, pre {
     margin-top: 0;
     overflow-wrap: break-word;
     text-align: start;
+    text-wrap: wrap;  /* Override pretty */
 }
 
 .contents > p > a img {

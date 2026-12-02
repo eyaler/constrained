@@ -21,10 +21,11 @@
 
         #dot {
             display: inline-block;
-            line-height: .3;
-            margin-inline: -.29em -.1em;
+            letter-spacing: 0;
+            line-height: .28;
+            margin-inline: -.2em -.05em;
             padding-bottom: .1em;
-            padding-inline-start: .34em;
+            padding-inline-start: .3em;
             position: relative;
             text-decoration: none;
             -webkit-user-select: none;
@@ -35,10 +36,24 @@
             transition: transform 5s cubic-bezier(1, 0, 1, 0);
         }
 
-        .zoom {
-            overflow: hidden;
+        html.zoom {
+            overflow-x: hidden;
+            touch-action: none;
+        }
+
+        body.zoom {
+            contain: paint;
             pointer-events: none;
             transform: translate(var(--x), var(--y)) scale(2000);
+            transform-origin: var(--ox) var(--oy);
+        }
+
+        body.zoom nav {
+            top: var(--scroll_y);  /* The transformed body is now the nav's containing block, so top: 0 would mean the top of the page; keep it where it was on screen */
+        }
+
+        .zoom #dot {
+            outline-style: none;
         }
     </style>
 </head>
@@ -49,15 +64,18 @@
 
         function zoom(event) {
             event.preventDefault()
-            addEventListener('wheel', e => e.preventDefault())
-            document.documentElement.style.touchAction = 'none'
+            addEventListener('wheel', e => e.preventDefault(), {passive: false})
+            addEventListener('keydown', e => e.preventDefault())
+            document.documentElement.classList.add('zoom')
             const vv = visualViewport
             const rect = dot.getBoundingClientRect()
             const ox = scrollX + rect.left + rect.width/2
             const oy = scrollY + rect.top + rect.height/2
             const body = document.body
             const style = body.style
-            style.setProperty('transform-origin', `${ox}px ${oy}px`);
+            style.setProperty('--scroll_y', `${scrollY}px`)
+            style.setProperty('--ox', `${ox}px`)
+            style.setProperty('--oy', `${oy}px`)
             style.setProperty('--x', `${vv.pageLeft + vv.width/2 - ox}px`)
             style.setProperty('--y', `${vv.pageTop + vv.height/2 - oy}px`)
             body.addEventListener('transitionend', () => location = page2url('me/'))

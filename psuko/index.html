@@ -108,7 +108,7 @@
             document.querySelectorAll('.nikud').forEach(event => {
                 text = event.dataset.sort
                 if (!nikud.checked)
-                    text = remove_diacritics(text.replace(/[\u05be]/g, ' '))
+                    text = remove_diacritics(text.replaceAll('\u05be', ' '))
                 event.innerHTML = text
             })
         }

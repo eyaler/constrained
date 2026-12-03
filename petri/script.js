@@ -31,13 +31,12 @@ let global_reset_counter = 0
 addEventListener('keydown', e => global_reset_counter += is_shortcut(e, 'Backspace'))
 
 const lang = get_lang()
-const bc = new BroadcastChannel('bc')
+const bc = self.BroadcastChannel && new BroadcastChannel('bc')
 
 function reset_poem() {
     if (self.thepoem)
         thepoem.value = '\n'
-    if (self.bc)
-        bc.postMessage('')
+    bc?.postMessage('')
 }
 
 reset_poem()
@@ -168,8 +167,7 @@ function fire(grid, json, steps, max_tokens, result_counter, reset_counter, toke
         const verse = poem_generator(json, trans, out[Math.random() * out.length | 0])
         if (self.thepoem)
             textarea_writeln(thepoem, verse)
-        if (self.bc)
-            bc.postMessage(verse)
+        bc?.postMessage(verse)
     }
     setTimeout(step, halfstep_secs * 1000, grid, json, steps, max_tokens, result_counter, reset_counter, tokens)
 }
@@ -345,8 +343,7 @@ function step(grid, json, steps=0, max_tokens={}, result_counter={}, reset_count
         if (!comp) {
             if (self.thepoem)
                 textarea_writeln(thepoem)
-            if (self.bc)
-                bc.postMessage('\n')
+            bc?.postMessage('\n')
             if (stats) {
                 const result = json.require?.map(side => +side.some(p => tokens[p]))
                 result_counter[result] = (result_counter[result] || []).concat(steps).sort((a, b) => a - b)

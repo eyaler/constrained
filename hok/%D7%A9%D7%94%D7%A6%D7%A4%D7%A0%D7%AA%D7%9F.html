@@ -33,7 +33,7 @@
 
         const boxWidth = 1 / ((values.length+2)+(values.length-1)*marginFrac)
         const boxes = []
-        values = [...values.replace(/ך/g, 'כ').replace(/ם/g, 'מ').replace(/ן/g, 'נ').replace(/ף/g, 'פ').replace(/ץ/g, 'צ')]
+        values = [...values.replace(/[ךםןףץ]/g, c => String.fromCharCode(c.charCodeAt() + 1))]
         for (let i = 0; i < values.length; i++) {
             boxes.push({value: values[i], z: 0})
             boxes[i].x = boxes[i].lastX = 1 - boxWidth*(1.5+i*(1+marginFrac))
@@ -84,7 +84,7 @@
             textSize(boxWidth * width * .8)
             let value = box.value
             if (i != dragIndex && ((i == boxes.length - 1) || i && boxes[i + 1].value == ' '))
-                value = value.replace('כ', 'ך').replace('מ', 'ם').replace('נ', 'ן').replace('פ', 'ף').replace('צ', 'ץ')
+                value = value.replace(/[כמנפצ]/, c => String.fromCharCode(c.charCodeAt() - 1))
             text(value, box.x * width, box.y * height)
             return box
         }

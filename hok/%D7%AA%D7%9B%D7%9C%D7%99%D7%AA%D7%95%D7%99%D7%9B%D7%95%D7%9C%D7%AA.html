@@ -259,7 +259,7 @@
                 const lines = Array.from(inputs, e => e.value)
                 const a = lines.slice(0, 4).join(' ')
                 const b = lines.slice(4).join(' ')
-                words = (a + ' ' + b).replace(/[\s\p{Pd}]+/gu, ' ').replace(/[\p{M}\p{P}]/gu, '').split(' ')
+                words = (a + ' ' + b).replace(/[\s\p{Pd}]+/gu, ' ').replace(/[\p{M}\p{P}]/gu, '').split(' ').filter(Boolean)
                 if (words.some(w => !wordlist.includes(w)))
                     return
                 const na = norm(a)
@@ -281,11 +281,11 @@
         function name(s, w1, w2) {
             w1 = w1.replace(/\p{M}/gu, '$&?')
             w2 = w2.replace(/\p{M}/gu, '$&?')
-            return [[w1, w2], [w2, w1]].some(([wa, wb]) => RegExp(`(?<![^\\P{L}משהוכלב][משהוכלב]*)${wa} ${wb}(?!\\p{L})`, 'u').test(s))
+            return [[w1, w2], [w2, w1]].some(([wa, wb]) => RegExp(`(?:^|\\P{L})[משהוכלב]*${wa} ${wb}(?!\\p{L})`, 'u').test(s))
         }
 
         function norm(s) {
-            return s.replace(/[^א-ת]/g, '').replace(/ך/, 'כ').replace(/ם/, 'מ').replace(/ן/, 'נ').replace(/ף/, 'פ').replace(/ץ/, 'צ')
+            return s.replace(/[^א-ת]/g, '').replace(/[ךםןףץ]/, c => String.fromCharCode(c.charCodeAt() + 1))
         }
     </script>
 </body>

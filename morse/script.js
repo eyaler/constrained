@@ -207,7 +207,7 @@ let last_hash, legacy_select, ready, rebuild, recent_input
 let model, tokenizer, abort
 
 function to_middle(text) {
-    return text.replace(/ך/g, 'כ').replace(/ם/g, 'מ').replace(/ן/g, 'נ').replace(/ף/g, 'פ').replace(/ץ/g, 'צ')
+    return text.replace(/[ךםןףץ]/g, c => String.fromCharCode(c.charCodeAt() + 1))
 }
 
 function norm_chars(text) {

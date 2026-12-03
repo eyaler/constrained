@@ -210,7 +210,7 @@ function get_all_keywords(lang='', reverse_issues=default_reverse_issues_kw, pag
 
 
 function soften(s) {
-    return s.split(' ').map((w, i) => i ? w : w.replace(/(?<=[\p{L}\p{M}\p{N}]\p{Pd})(?=[\p{L}\p{M}\p{N}])/gu, '\u200b')).join(' ')
+    return s.split(' ').map((w, i) => i ? w : w.replace(/[\p{L}\p{M}\p{N}]\p{Pd}(?=[\p{L}\p{M}\p{N}])/gu, '$&\u200b')).join(' ')
 }
 
 
@@ -288,7 +288,7 @@ function page2url(page, lang, current, hash) {
 
 
 function open_internal_link(elem, replace) {
-    const [page, ...hash] = elem.hash.replace(/^#|\?(.*)/g, '').split('#')
+    const [page, ...hash] = elem.hash.replace(/^#|\?.*/g, '').split('#')
     const url = page2url(page, elem.hash.match(/\?(.*)/)?.[1] || elem.search.slice(1) || null, null, hash.join('#'))
     if (replace)
         location.replace(url)
@@ -914,7 +914,7 @@ function toggle_fullscreen(event_or_elem, landscape=true, target_screen, elem) {
                 elem.addEventListener('fullscreenchange', () => {
                     if (elem.classList.toggle('fullscreen')) {
                         if (landscape)
-                            screen.orientation.lock('landscape').catch(e => console.warn(e.message))
+                            screen.orientation?.lock?.('landscape').catch(e => console.warn(e.message))
                         request_wake_lock()
                         document.addEventListener('visibilitychange', visibility_change_handler)
                     } else

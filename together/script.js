@@ -141,7 +141,7 @@ function random_text(texts, char) {
 }
 
 function to_middle(s) {
-  return s.replace('ך', 'כ').replace('ם', 'מ').replace('ן', 'נ').replace('ף', 'פ').replace('ץ', 'צ')
+  return s.replace(/[ךםןףץ]/g, c => String.fromCharCode(c.charCodeAt() + 1))
 }
 
 allowed_words = allowed_words.map(to_middle)
@@ -188,7 +188,7 @@ function change_word(event_or_word) {
   })
   me.innerHTML = Array.from(word, (c, i) => `<div id="${c}"${c in save_texts ? ` data-text="${save_texts[c]}"` : ''}${
     c in save_prev_texts ? ` data-prev_text="${save_prev_texts[c]}"` : ''}><div><div>${
-    i == word.length - 1 ? c.replace('כ', 'ך').replace('מ', 'ם').replace('נ', 'ן').replace('פ', 'ף').replace('צ', 'ץ') : c}</div></div></div>`).join('')
+    i == word.length - 1 ? c.replace(/[כמנפצ]/, c => String.fromCharCode(c.charCodeAt() - 1)) : c}</div></div></div>`).join('')
 }
 
 change_word(initial_word)

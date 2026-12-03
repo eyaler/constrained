@@ -14,7 +14,7 @@ function process(text, perfect) {
         while (perfect && char == ' ' && text[i + 1] == ' ')
             i++
         if (char.match(/[\p{L}\p{N}]/u) || perfect && char == ' ') {
-            normalized += char.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/ך/, 'כ').replace(/ם/, 'מ').replace(/ן/, 'נ').replace(/ף/, 'פ').replace(/ץ/, 'צ')
+            normalized += char.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[ךםןףץ]/g, c => String.fromCharCode(c.charCodeAt() + 1))
             positions[normalized.length - 1] = i
         }
     }
@@ -64,8 +64,7 @@ function update(text, protect=true) {
     if (text[text.length - 1] == '\n')
         text += ' '
 
-    const words = text.trim().split(/[\s\u2013\u2014]+|(?<=(?:\p{L}\p{M}*){2,})[-\u05be\u2010\u2011]/u).filter(w => w.match(/[\p{L}\p{N}]/u)).length
-
+    const words = text.trim().replace(/((?:\p{L}\p{M}*){2})[-\u05be\u2010\u2011]/gu, '$1 ').split(/[\s\u2013\u2014]+/u).filter(w => w.match(/[\p{L}\p{N}]/u)).length
     const [normalized, positions] = process(text)
     const n = normalized.length
     const mid = n / 2 | 0

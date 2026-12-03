@@ -144,8 +144,14 @@ body:not(:has(.grams:first-child .hover)) #seg1, body:not(:has(.container + .gra
     width: calc(hypot(var(--dx), var(--dy)) + var(--t));
 }
 
+@supports not (anchor-name: --a) {
+    .seg {
+        display: none;
+    }
+}
+
 @media (hover: none) {
-    #main span {
+    #main {
         touch-action: none;
         -webkit-user-select: none;
         user-select: none;

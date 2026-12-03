@@ -82,7 +82,7 @@ function update() {
         lang = lang_slider.valueAsNumber;
         reset = false;
         ind_grid = ind_grid.map(() => Math.random() * chars[lang].length | 0);
-        regexp = words[lang].length ? RegExp(words[lang].join('|').replace(/ך/g, 'כ').replace(/ם/g, 'מ').replace(/ן/g, 'נ').replace(/ף/g, 'פ').replace(/ץ/g, 'צ'), 'g') : null;
+        regexp = words[lang].length ? RegExp(words[lang].join('|').replace(/[ךםןףץ]/g, c => String.fromCharCode(c.charCodeAt() + 1)), 'g') : null;
         freeze = null;
     }
     if (freeze != temp_slider.valueAsNumber) {
@@ -103,7 +103,7 @@ function update() {
         if (lang)
             frozen.forEach((x, k) => {
                 if (x % 2)
-                    char_grid[k] = char_grid[k].replace(/כ/, 'ך').replace(/מ/, 'ם').replace(/נ/, 'ן').replace(/פ/, 'ף').replace(/צ/, 'ץ');
+                    char_grid[k] = char_grid[k].replace(/[כמנפצ]/, c => String.fromCharCode(c.charCodeAt() - 1));
             });
         grid.textContent = char_grid.map((x, k) => (k % w || !k ? '' : '\n') + x).join('');
     } else

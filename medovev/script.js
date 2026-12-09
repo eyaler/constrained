@@ -128,7 +128,7 @@ function share(remove) {
     navigator.share?.({url, text, title: document.title}).catch(() => {}) || navigator.clipboard.writeText(url)
 }
 
-if (global_is_mac)
+if (global_is_apple)
     [...buttons.children].forEach(button => button.title = label_shortcut(button.title))
 
 if (!navigator.share) {

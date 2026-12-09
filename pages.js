@@ -166,8 +166,8 @@ const default_show_author = true
 
 let author_pages_folder = ''
 author_pages_folder = author_pages_folder.replace(/^[./]+|[./]+$/g, '')
-const global_is_ios = navigator.platform.startsWith('iP')
-const global_is_mac = navigator.platform.startsWith('Mac') || global_is_ios
+const global_is_ios = navigator.platform.startsWith('iP') || navigator.platform == 'MacIntel' && navigator.maxTouchPoints > 1
+const global_is_apple = navigator.platform.startsWith('Mac') || global_is_ios
 const shift_regex = RegExp('(⇧ ?)?Shift|⇧', 'ig')
 const ctrl_regex = RegExp('Ctrl|(⌘ ?)?(Cmd|Command)|⌘', 'ig')
 const alt_regex = RegExp('Alt|(⌥ ?)?Opt(ion)?|⌥', 'ig')
@@ -383,7 +383,7 @@ function get_make_author(page, lang, elem, new_tab_for_social=default_new_tab_fo
                     if (author[net].match(/^([.@]|$)/))
                         author[net] = key + author[net]
                     const a = span.appendChild(make_link(prefix + author[net] + (social[net].suffix || ''), social[net].label, net, net[0].toUpperCase() + net.slice(1), new_tab_for_social))
-                    a.dataset.label = a.textContent
+                    a.style.setProperty('--label', JSON.stringify(a.textContent))
                 })
             }
             elem.appendChild(h2)
@@ -504,7 +504,7 @@ function is_shortcut(event, shortcut, ignore_mod) {
         || event.code == 'Digit' + shortcut_key  // For AZERTY keyboard
         || !event_key.match(/^[a-z]$/) && event.code == 'Key' + shortcut_key.toUpperCase())  // For Hebrew keyboard
         event_key = shortcut_key
-    return event_key == shortcut_key && (ignore_mod || event.shiftKey == (shortcut.includes('shift') || shortcut.includes('⇧')) && (event.ctrlKey != global_is_mac && event.metaKey == global_is_mac) == (shortcut.includes('ctrl') || shortcut.includes('cmd') || shortcut.includes('command') || shortcut.includes('⌘')) && (event.getModifierState?.('AltGraph') || event.altKey) == (shortcut.includes('alt') || shortcut.includes('opt') || shortcut.includes('option') || shortcut.includes('⌥')))
+    return event_key == shortcut_key && (ignore_mod || event.shiftKey == (shortcut.includes('shift') || shortcut.includes('⇧')) && (event.ctrlKey != global_is_apple && event.metaKey == global_is_apple) == (shortcut.includes('ctrl') || shortcut.includes('cmd') || shortcut.includes('command') || shortcut.includes('⌘')) && (event.getModifierState?.('AltGraph') || event.altKey) == (shortcut.includes('alt') || shortcut.includes('opt') || shortcut.includes('option') || shortcut.includes('⌥')))
 }
 
 
@@ -512,7 +512,7 @@ function add_shortcut(elem, shortcut, ignore_mod) {
     if (shortcut) {
         elem.ariaKeyShortcuts = shortcut.replace(/ ?[+-] ?(?!$)/g, '+')
                                         .replace(shift_regex, 'Shift')
-                                        .replace(ctrl_regex, global_is_mac ? 'Meta' : 'Control')
+                                        .replace(ctrl_regex, global_is_apple ? 'Meta' : 'Control')
                                         .replace(alt_regex, 'Alt').replace(/ $/, 'Space').replace(/\+$/, 'plus')
         addEventListener('keydown', event => {
             if (is_shortcut(event, shortcut, ignore_mod)) {
@@ -525,9 +525,9 @@ function add_shortcut(elem, shortcut, ignore_mod) {
 
 
 function label_shortcut(shortcut) {
-    return shortcut.replace(shift_regex, global_is_mac ? '⇧ Shift' : 'Shift')
-                   .replace(ctrl_regex, global_is_mac ? '⌘ Cmd' : 'Ctrl')
-                   .replace(alt_regex, global_is_mac ? '⌥ Opt' : 'Alt')
+    return shortcut.replace(shift_regex, global_is_apple ? '⇧ Shift' : 'Shift')
+                   .replace(ctrl_regex, global_is_apple ? '⌘ Cmd' : 'Ctrl')
+                   .replace(alt_regex, global_is_apple ? '⌥ Opt' : 'Alt')
 }
 
 
@@ -847,7 +847,7 @@ function sidebyside_align(...elems) {
     (elems.length ? elems : document.querySelectorAll('.sidebyside')).forEach(elem => {
         const lines = elem.textContent.split('\n')
         const maxlen = Math.max(...lines.map(line => get_width(line, elem)))
-        elem.style.setProperty('--sidebyside_long_line', `'${lines.find(line => get_width(line, elem) == maxlen)}'`)
+        elem.style.setProperty('--sidebyside_long_line', JSON.stringify(lines.find(line => get_width(line, elem) == maxlen)))
     })
 }
 

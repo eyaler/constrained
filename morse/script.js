@@ -193,7 +193,7 @@ const dont_show = 'äöšüþ'
 const is_android = navigator.userAgent.includes('Android')
 if (global_is_ios)
     document.querySelector('meta[name=viewport]').content += ', maximum-scale=1'
-if (global_is_mac)
+if (global_is_apple)
     [...buttons.children].forEach(button => {
         button.title = button.title.replace(/Ctrl(?=(\+Shift)?\+Space)/g, 'Alt').replace(/\[[^\]]*\]/g, label_shortcut)
         button.ariaKeyShortcuts = button.ariaKeyShortcuts?.replace(/Control(?=(\+Shift)?\+Space)/g, 'Alt').replaceAll('Control', 'Meta')
@@ -502,7 +502,7 @@ output.addEventListener('change', () => {
 })
 
 output.addEventListener('keydown', event => {
-    if ((event.key == 'Enter' && event.ctrlKey != global_is_mac && event.metaKey == global_is_mac
+    if ((event.key == 'Enter' && event.ctrlKey != global_is_apple && event.metaKey == global_is_apple
         || event.key == 'Tab' && event.shiftKey && !event.ctrlKey && !event.metaKey)
         && !event.altKey && !event.getModifierState?.('AltGraph'))
         output.dispatchEvent(new Event('change'))
@@ -986,7 +986,7 @@ function add_word(line=main.lastChild, current, before) {
             })
 
             select.addEventListener('keydown', event => {
-                if (global_is_mac ? event.ctrlKey : event.metaKey)
+                if (global_is_apple ? event.ctrlKey : event.metaKey)
                     return
                 const is_alt = event.getModifierState?.('AltGraph') || event.altKey
                 const line = word.parentElement
@@ -1042,7 +1042,7 @@ function add_word(line=main.lastChild, current, before) {
 
     input.addEventListener('keydown', event => {
         const is_alt = event.getModifierState?.('AltGraph') || event.altKey
-        if (global_is_mac ? event.ctrlKey : event.metaKey || is_alt)
+        if (global_is_apple ? event.ctrlKey : event.metaKey || is_alt)
             return
         const is_ctrl = event.ctrlKey || event.metaKey
         const is_mod = is_ctrl || is_alt
@@ -1171,7 +1171,7 @@ function save_words() {
 addEventListener('keydown', event => {
     const is_alt = event.getModifierState?.('AltGraph') || event.altKey
     const elem = event.target
-    if ((event.key == ' ' || event.code == 'Space') && event.ctrlKey != global_is_mac && !event.metaKey && is_alt == global_is_mac) {
+    if ((event.key == ' ' || event.code == 'Space') && event.ctrlKey != global_is_apple && !event.metaKey && is_alt == global_is_apple) {
         event.preventDefault()
         let caret
         if (elem.tagName == 'INPUT' && elem.selectionStart == elem.selectionEnd && elem.value.trim() && main.contains(elem)) {

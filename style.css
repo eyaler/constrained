@@ -17,18 +17,18 @@
     src: url('fonts/Alef-Monospace.woff2');
 }
 
-@font-face {
-    font-family: Arial;  /* macOS, iOS */
-    size-adjust: 160%;
-    src: local(Arial);
-    unicode-range: U+2709;  /* Envelope */
-}
-
-@font-face {
-    font-family: 'Noto Sans Symbols';  /* Android */
+@font-face {  /* Android */
+    font-family: envelope_android;
     size-adjust: 160%;
     src: local('NotoSansSymbols-Regular-Subsetted'),  /* Chrome requires filename */
          local('Noto Sans Symbols');
+    unicode-range: U+2709;  /* Envelope */
+}
+
+@font-face {  /* macOS, iOS */
+    font-family: envelope_apple;
+    size-adjust: 135%;
+    src: local('Zapf Dingbats');
     unicode-range: U+2709;  /* Envelope */
 }
 
@@ -241,7 +241,7 @@ body.todark, .todark ::backdrop {
     }
 
     @keyframes twitter {
-        100% { content: attr(data-label)'\fe0e' }
+        100% { content: var(--label) '\fe0e' }  /* Not using attr() due to Firefox issue: https://bugzilla.mozilla.org/show_bug.cgi?id=2101934 */
     }
 
     .twitter:is(:hover, :focus-visible)::after {
@@ -472,11 +472,11 @@ nav[dir=rtl] ~ .contents {
 }
 
 .dialog blockquote:not([dir=ltr])::before, .dialog blockquote[dir=ltr]::after {
-    content: var(--data_name1)':';
+    content: var(--data_name1) ':';
 }
 
 .dialog blockquote[dir=ltr]::before, .dialog blockquote:not([dir=ltr])::after {
-    content: var(--data_name2)':';
+    content: var(--data_name2) ':';
 }
 
 .dim_ref {
@@ -777,7 +777,7 @@ li:not(.mono *) {
 }
 
 .mail {
-    font-family: var(--font), 'Noto Sans Symbols';
+    font-family: envelope_android, envelope_apple, var(--font);
 }
 
 .mono, .number {
@@ -1170,11 +1170,12 @@ textarea {
 .twitter {
     color: transparent;
     position: relative;
+    text-shadow: 0 0 transparent;
 }
 
 .twitter::after {
     color: var(--fg);
-    content: attr(data-label);
+    content: var(--label);
     inset-inline: 0;
     position: absolute;
     text-align: center;

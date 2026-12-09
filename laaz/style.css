@@ -1,3 +1,7 @@
+html {
+    scroll-snap-type: y proximity;
+}
+
 body > p {
     margin-block: 7em;
     margin-inline: auto;
@@ -6,6 +10,7 @@ body > p {
 
 #main > div {
     margin-block: 7em;
+    scroll-snap-align: start;
 }
 
 #main p {
@@ -65,7 +70,8 @@ body > p {
 }
 
 @keyframes move {
-    0% {translate: var(--x) var(--y)}
+    0% {pointer-events: none; translate: var(--x) var(--y)}
+    100% {pointer-events: none}
 }
 
 .move {
@@ -117,7 +123,6 @@ body:not(:has(.grams:first-child .hover)) #seg1, body:not(:has(.container + .gra
 .seg {
     --big: 100000px;
     bottom: anchor(--b center);
-    container-type: size;
     left: anchor(--b center);
     pointer-events: none;
     position: absolute;
@@ -126,7 +131,13 @@ body:not(:has(.grams:first-child .hover)) #seg1, body:not(:has(.container + .gra
     z-index: -1;
 }
 
-.seg::before {
+.seg > div {
+    container-type: size;
+    inset: 0;
+    position: absolute;
+}
+
+.seg > div::before {
     --t: 1ch;
     background: var(--fg_verydim);
     border-radius: var(--t);
@@ -151,9 +162,13 @@ body:not(:has(.grams:first-child .hover)) #seg1, body:not(:has(.container + .gra
 }
 
 @media (hover: none) {
-    #main {
-        touch-action: none;
+    #main > div {
         -webkit-user-select: none;
         user-select: none;
+    }
+
+    .nopan,
+    .nopan .verses span {  /* span selector required due to Firefox (Android) issue: https://bugzilla.mozilla.org/show_bug.cgi?id=2102049 */
+        touch-action: pinch-zoom;
     }
 }

@@ -16,6 +16,7 @@ main {
     max-width: 2000px;
     overflow: clip;
     position: absolute;
+    touch-action: manipulation;
     width: 100%;
 }
 

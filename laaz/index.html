@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">  <!-- minimum-scale required due to Firefox (Android) issue: https://bugzilla.mozilla.org/show_bug.cgi?id=1913951 ; note that with "Zoom on all websites" enabled the issue still stands -->
     <link rel="preload" href="../fonts/Alef-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/Alef-Monospace.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../style.css">
@@ -19,7 +19,7 @@
         ואכתוב שמות ואצרפם ואבחנם בכור המזמה ובמצרף המחשבה המיושר התהפך והמהפך התישר.
         על אשר נהפכו בו לשונות שתים אשר באו לשמש הלשון היהודית והן יונית ולעזית לקשור כחם מטה ומעלה בשתי וערב.
     </p>
-    <div id="main">
+    <div id="main" translate="no">
         <div>
             <div class="grams">
                 <p>איא מטט וינ דאד שוי אנמ נלש קאה ידא לוש וטו דימ לטנ דשו יאש ודו אאב ליר אטל נשמ דאר נדא טגמ דלנ לפא</p>
@@ -57,8 +57,8 @@
             </div>
         </div>
     </div>
-    <div id="seg1" class="seg"></div>
-    <div id="seg2" class="seg"></div>
+    <div id="seg1" class="seg"><div></div></div>  <!-- Nested divs required due to Safari (WebKit) issue: https://bugs.webkit.org/show_bug.cgi?id=334736 -->
+    <div id="seg2" class="seg"><div></div></div>
     <p>
         והשם הנכבד והנורא חתום וסתום מצד ומפורש ופתוח מצד.
         ומן הצד אשר יפורש בו ייוחד ומן הצד אשר ייוחד בו יפורש ויובן ויודע ויושכל ויושג למתנבאים.

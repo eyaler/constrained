@@ -63,6 +63,7 @@ main.querySelectorAll(':scope > div').forEach(elem => {
     new IntersectionObserver((e, o) => {
         if (e[0].isIntersecting) {
             o.unobserve(e[0].target)
+            elem.classList.add('nopan')
             decipher(elem, delay_ms)
         }
     }).observe(elem.lastElementChild)

@@ -1,7 +1,3 @@
-html {
-    scroll-snap-type: y proximity;
-}
-
 body > p {
     margin-block: 7em;
     margin-inline: auto;
@@ -10,7 +6,6 @@ body > p {
 
 #main > div {
     margin-block: 7em;
-    scroll-snap-align: start;
 }
 
 #main p {

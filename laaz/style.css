@@ -47,6 +47,19 @@ body > p {
     position: absolute;
 }
 
+.verses > p > span {
+    pointer-events: none;
+    visibility: visible;  /* Safari (WebKit) does not hit-test visible content inside a hidden inline-block. See issue: https://bugs.webkit.org/show_bug.cgi?id=336442 */
+}
+
+.verses span > span {
+    pointer-events: auto;
+}
+
+.verses:first-child > p > span::after {
+    visibility: hidden;
+}
+
 :where(.verses span > span) {
     visibility: hidden;
 }
@@ -139,7 +152,7 @@ body:not(:has(.grams:first-child .hover)) #seg1, body:not(:has(.container + .gra
     content: '';
     --dx: calc(var(--big) - 100cqw);
     --dy: calc(100cqh - var(--big));
-    filter: drop-shadow(0 0 .5ch var(--fg));
+    box-shadow: 0 0 1ch var(--fg);  /* Avoiding filter: drop-shadow due to Safari (WebKit) issue: https://bugs.webkit.org/show_bug.cgi?id=336444 */
     height: var(--t);
     left: 0;
     position: absolute;

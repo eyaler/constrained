@@ -144,5 +144,5 @@ g {
 
 textPath {
     direction: ltr;
-    unicode-bidi: bidi-override;  /* Fix RTL text direction for Safari (with hard-coded reversed text). See: https://stackoverflow.com/questions/75410667/hebrew-text-on-svg-textpath-reversed-only-in-safari/75411819 */
+    unicode-bidi: bidi-override;  /* Fix RTL text direction for Safari (with hard-coded reversed text). See: https://bugs.webkit.org/show_bug.cgi?id=275313 ; https://stackoverflow.com/questions/75410667/hebrew-text-on-svg-textpath-reversed-only-in-safari/75411819 */
 }
